@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 WEEKS — WORKOUT ETHIC</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --bg:#0a0a0a; --card:#141414; --card-border:#1e1e1e;
+    --accent:#00e676; --accent-dim:#00e67620;
+    --text:#f0f0f0; --text-dim:#888;
+    --danger:#ff5252; --warning:#ffc107; --blue:#448aff; --orange:#ff9800;
+  }
+  body { font-family:'Noto Sans KR',sans-serif; background:var(--bg); color:var(--text); line-height:1.7; padding:20px; max-width:800px; margin:0 auto; }
+  .hero { text-align:center; padding:60px 20px 30px; position:relative; }
+  .hero::before { content:''; position:absolute; top:0; left:50%; transform:translateX(-50%); width:200px; height:3px; background:var(--accent); border-radius:2px; }
+  .hero h1 { font-size:2.2em; font-weight:900; letter-spacing:-1px; margin-bottom:8px; }
+  .hero h1 span { color:var(--accent); }
+  .hero .subtitle { color:var(--text-dim); font-size:0.95em; font-weight:300; }
+  .hero .dates { margin-top:16px; display:inline-flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--card-border); border-radius:40px; padding:10px 24px; font-size:0.9em; }
+  .hero .dates .arrow { color:var(--accent); font-weight:700; }
+
+  /* Memo / Goal section */
+  .memo-section { margin:24px 0 30px; }
+  .memo-card { background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:20px; margin-bottom:12px; }
+  .memo-card h3 { font-size:0.85em; font-weight:700; color:var(--accent); margin-bottom:10px; }
+  .memo-card textarea { width:100%; background:#1a1a1a; border:1px solid #333; border-radius:8px; color:var(--text); font-family:'Noto Sans KR',sans-serif; font-size:0.85em; padding:12px; resize:vertical; min-height:140px; line-height:1.6; }
+  .memo-card textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-dim); }
+  .memo-card textarea::placeholder { color:#555; }
+  .weight-log { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px; }
+  .weight-log-item { background:#1a1a1a; border:1px solid #2a2a2a; border-radius:8px; padding:8px; text-align:center; }
+  .weight-log-item .wl-label { font-size:0.65em; color:var(--text-dim); margin-bottom:4px; }
+  .weight-log-item input { width:100%; background:transparent; border:none; color:var(--accent); font-family:'Noto Sans KR',sans-serif; font-size:1em; font-weight:700; text-align:center; }
+  .weight-log-item input:focus { outline:none; }
+  .weight-log-item input::placeholder { color:#333; }
+
+  .stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:20px 0 30px; }
+  .stat-card { background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:20px 16px; text-align:center; }
+  .stat-card .label { font-size:0.75em; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+  .stat-card .now { font-size:1.6em; font-weight:700; color:var(--danger); }
+  .stat-card .goal { font-size:1.1em; font-weight:700; color:var(--accent); margin-top:4px; }
+  .stat-card .goal::before { content:'→ '; color:var(--text-dim); }
+
+  section { margin:40px 0; }
+  section > h2 { font-size:1.3em; font-weight:700; margin-bottom:20px; padding-left:14px; border-left:3px solid var(--accent); }
+
+  .schedule-table { width:100%; border-collapse:separate; border-spacing:0 6px; }
+  .schedule-table th { text-align:left; font-size:0.7em; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; padding:0 12px 8px; }
+  .schedule-table td { background:var(--card); padding:14px 12px; font-size:0.88em; }
+  .schedule-table tr td:first-child { border-radius:8px 0 0 8px; font-weight:700; width:50px; text-align:center; }
+  .schedule-table tr td:last-child { border-radius:0 8px 8px 0; }
+
+  .badge { display:inline-block; padding:2px 10px; border-radius:20px; font-size:0.75em; font-weight:500; }
+  .badge-strength { background:#448aff25; color:var(--blue); }
+  .badge-cardio { background:#00e67620; color:var(--accent); }
+  .badge-rest { background:#ffffff10; color:var(--text-dim); }
+
+  .meal-card { background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:20px; margin-bottom:12px; }
+  .meal-card .meal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .meal-card .meal-time { font-weight:700; font-size:0.95em; }
+  .meal-card .meal-macro { font-size:0.78em; color:var(--text-dim); }
+  .meal-card .meal-macro span { color:var(--accent); font-weight:500; }
+  .meal-card .meal-content { font-size:0.88em; color:#ccc; }
+
+  .total-bar { background:linear-gradient(135deg,#00e67615,#448aff15); border:1px solid var(--accent); border-radius:12px; padding:20px; display:flex; justify-content:space-around; text-align:center; margin-top:16px; }
+  .total-bar .t-label { font-size:0.7em; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; }
+  .total-bar .t-value { font-size:1.4em; font-weight:700; color:var(--accent); }
+
+  .workout-day { background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:20px; margin-bottom:12px; }
+  .workout-day h3 { font-size:0.95em; font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  .exercise-row { padding:10px 0; border-bottom:1px solid #1e1e1e; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .exercise-row:last-child { border-bottom:none; }
+  .exercise-row .name { color:#ddd; font-size:0.85em; min-width:160px; }
+  .exercise-row .inputs { display:flex; align-items:center; gap:4px; font-size:0.82em; flex-wrap:wrap; }
+  .exercise-row .inputs input { width:52px; background:#1a1a1a; border:1px solid #333; border-radius:6px; color:var(--accent); font-family:'Noto Sans KR',sans-serif; font-size:0.95em; font-weight:700; text-align:center; padding:6px 4px; }
+  .exercise-row .inputs input:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-dim); }
+  .exercise-row .inputs .unit { color:var(--text-dim); font-size:0.85em; }
+  .exercise-row .fixed-weight { color:var(--accent); font-weight:500; font-size:0.82em; }
+
+  .overload-guide { background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:20px; margin-bottom:20px; }
+  .overload-guide h3 { font-size:0.95em; font-weight:700; color:var(--accent); margin-bottom:12px; }
+  .overload-steps { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:12px 0; }
+  .overload-step { background:#1a1a1a; border:1px solid #2a2a2a; border-radius:8px; padding:10px 14px; text-align:center; font-size:0.8em; flex:1; min-width:100px; }
+  .overload-step .step-weight { color:var(--accent); font-weight:700; font-size:1.1em; }
+  .overload-step .step-detail { color:var(--text-dim); font-size:0.85em; margin-top:2px; }
+  .overload-arrow { color:var(--accent); font-weight:700; font-size:1.2em; }
+  .overload-note { font-size:0.82em; color:#999; margin-top:10px; padding:10px; background:#111; border-radius:8px; }
+  .overload-note strong { color:var(--accent); }
+
+  .lunch-options { display:grid; gap:10px; }
+  .lunch-option { background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .lunch-option .lo-rank { font-size:0.7em; font-weight:700; padding:2px 8px; border-radius:12px; min-width:32px; text-align:center; }
+  .lo-rank.s { background:#00e67630; color:var(--accent); }
+  .lo-rank.a { background:#448aff25; color:var(--blue); }
+  .lo-rank.b { background:#ffc10725; color:var(--warning); }
+  .lunch-option .lo-info { flex:1; min-width:200px; }
+  .lunch-option .lo-name { font-weight:700; font-size:0.9em; }
+  .lunch-option .lo-detail { font-size:0.78em; color:var(--text-dim); margin-top:2px; }
+  .lunch-option .lo-macros { font-size:0.78em; text-align:right; }
+  .lunch-option .lo-macros .cal { color:var(--warning); font-weight:500; }
+  .lunch-option .lo-macros .prot { color:var(--accent); font-weight:500; }
+
+  .date-guide { background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:20px; margin-top:12px; }
+  .date-guide h3 { font-size:0.95em; font-weight:700; color:#ff9800; margin-bottom:12px; }
+  .date-scenario { padding:12px 0; border-bottom:1px solid #1e1e1e; }
+  .date-scenario:last-child { border-bottom:none; }
+  .date-scenario .ds-title { font-weight:700; font-size:0.88em; margin-bottom:4px; }
+  .date-scenario .ds-do { font-size:0.82em; color:var(--accent); }
+  .date-scenario .ds-dont { font-size:0.82em; color:var(--danger); }
+  .date-scenario .ds-tip { font-size:0.8em; color:var(--text-dim); margin-top:4px; }
+
+  .timeline { position:relative; padding-left:24px; }
+  .timeline::before { content:''; position:absolute; left:6px; top:0; bottom:0; width:2px; background:var(--card-border); }
+  .timeline-item { position:relative; margin-bottom:24px; background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:18px 20px; }
+  .timeline-item::before { content:''; position:absolute; left:-22px; top:22px; width:10px; height:10px; border-radius:50%; background:var(--accent); border:2px solid var(--bg); }
+  .timeline-item .week { font-size:0.72em; color:var(--accent); text-transform:uppercase; letter-spacing:1px; font-weight:700; }
+  .timeline-item .target { font-size:0.95em; font-weight:500; margin:4px 0; }
+  .timeline-item .desc { font-size:0.82em; color:var(--text-dim); }
+
+  .routine-block { background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:20px; margin-bottom:12px; }
+  .routine-block h3 { font-size:0.9em; font-weight:700; margin-bottom:12px; color:var(--accent); }
+  .routine-row { display:flex; justify-content:space-between; padding:6px 0; font-size:0.85em; border-bottom:1px solid #1a1a1a; }
+  .routine-row:last-child { border-bottom:none; }
+  .routine-row .time { color:var(--text-dim); min-width:70px; }
+
+  .rules-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .rule-card { background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:16px; }
+  .rule-card.do { border-left:3px solid var(--accent); }
+  .rule-card.dont { border-left:3px solid var(--danger); }
+  .rule-card h4 { font-size:0.8em; font-weight:700; margin-bottom:8px; }
+  .rule-card.do h4 { color:var(--accent); }
+  .rule-card.dont h4 { color:var(--danger); }
+  .rule-card ul { list-style:none; font-size:0.8em; color:#bbb; }
+  .rule-card ul li { padding:3px 0; }
+  .rule-card.do ul li::before { content:'✓ '; color:var(--accent); }
+  .rule-card.dont ul li::before { content:'✕ '; color:var(--danger); }
+
+  .mindset { background:linear-gradient(135deg,#1a1a2e,#16213e); border:1px solid #1e3a5f; border-radius:12px; padding:28px; text-align:center; margin-top:40px; }
+  .mindset .quote { font-size:1.15em; font-weight:700; color:var(--accent); margin-bottom:12px; line-height:1.5; }
+  .mindset .desc { font-size:0.85em; color:#8899aa; max-width:500px; margin:0 auto; }
+  .footer-note { text-align:center; color:var(--text-dim); font-size:0.75em; margin-top:40px; padding-bottom:40px; }
+
+  @media(max-width:600px) {
+    .stats-row { grid-template-columns:1fr; }
+    .rules-grid { grid-template-columns:1fr; }
+    .hero h1 { font-size:1.6em; }
+    body { padding:12px; }
+    .exercise-row { flex-direction:column; align-items:flex-start; }
+    .overload-steps { flex-direction:column; }
+    .overload-arrow { transform:rotate(90deg); }
+    .weight-log { grid-template-columns:repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🔥 <span>12 WEEKS</span> WORKOUT ETHIC</h1>
+  <p class="subtitle">이학선 · 177cm · 28세</p>
+  <div class="dates">
+    <span>3월 26일</span>
+    <span class="arrow">→</span>
+    <span>6월 18일</span>
+  </div>
+</div>
+
+<!-- 메모 & 체중 기록 -->
+<div class="memo-section">
+  <div class="memo-card">
+    <h3>📝 나의 목표</h3>
+    <textarea placeholder="여기에 목표를 적어. 힘들 때 다시 읽어보기."></textarea>
+  </div>
+  <div class="memo-card">
+    <h3>⚖️ 주간 체중 기록 (kg)</h3>
+    <div class="weight-log">
+      <div class="weight-log-item"><div class="wl-label">1주차</div><input type="text" placeholder="85.2"></div>
+      <div class="weight-log-item"><div class="wl-label">2주차</div><input type="text" placeholder="-"></div>
+      <div class="weight-log-item"><div class="wl-label">3주차</div><input type="text" placeholder="-"></div>
+      <div class="weight-log-item"><div class="wl-label">4주차</div><input type="text" placeholder="-"></div>
+      <div class="weight-log-item"><div class="wl-label">5주차</div><input type="text" placeholder="-"></div>
+      <div class="weight-log-item"><div class="wl-label">6주차</div><input type="text" placeholder="-"></div>
+      <div class="weight-log-item"><div class="wl-label">7주차</div><input type="text" placeholder="-"></div>
+      <div class="weight-log-item"><div class="wl-label">8주차</div><input type="text" placeholder="-"></div>
+      <div class="weight-log-item"><div class="wl-label">9주차</div><input type="text" placeholder="-"></div>
+      <div class="weight-log-item"><div class="wl-label">10주차</div><input type="text" placeholder="-"></div>
+      <div class="weight-log-item"><div class="wl-label">11주차</div><input type="text" placeholder="-"></div>
+      <div class="weight-log-item"><div class="wl-label">12주차</div><input type="text" placeholder="-"></div>
+    </div>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-card"><div class="label">체중</div><div class="now">85.2kg</div><div class="goal">72~74kg</div></div>
+  <div class="stat-card"><div class="label">체지방률</div><div class="now">27.8%</div><div class="goal">14~16%</div></div>
+  <div class="stat-card"><div class="label">골격근량</div><div class="now">34.4kg</div><div class="goal">34kg+ 유지</div></div>
+</div>
+
+<!-- 일일 루틴 -->
+<section>
+  <h2>⏰ 일일 루틴</h2>
+  <div class="routine-block">
+    <h3>평일 (목요일 제외)</h3>
+    <div class="routine-row"><span class="time">07:00</span><span>기상 + 아침 식사 (햇반+닭가슴살+채소)</span></div>
+    <div class="routine-row"><span class="time">08:00</span><span>헬스장 (근력+유산소 or 러닝)</span></div>
+    <div class="routine-row"><span class="time">09:30</span><span>학교 이동 + 셀렉스 프로틴</span></div>
+    <div class="routine-row"><span class="time">10:30~</span><span>수업</span></div>
+    <div class="routine-row"><span class="time">12:00</span><span>점심 (메뉴 로테이션 참고)</span></div>
+    <div class="routine-row"><span class="time">오후</span><span>간식 (구운계란 2개 + 셀렉스 프로틴) + 취업준비</span></div>
+    <div class="routine-row"><span class="time">19:00</span><span>저녁 식사 (햇반+닭가슴살+채소+계란)</span></div>
+    <div class="routine-row"><span class="time">19:30</span><span>취업 준비 / 자유시간</span></div>
+    <div class="routine-row"><span class="time">22:00</span><span>여자친구 통화</span></div>
+    <div class="routine-row"><span class="time">22:30</span><span>폰 충전기에 꽂고 취침 준비</span></div>
+    <div class="routine-row"><span class="time">23:00</span><span>취침 (수면 8시간)</span></div>
+  </div>
+  <div class="routine-block">
+    <h3>목요일 (9시 수업 → 저녁 하체)</h3>
+    <div class="routine-row"><span class="time">07:00</span><span>기상 + 아침 식사</span></div>
+    <div class="routine-row"><span class="time">08:00</span><span>학교 출발</span></div>
+    <div class="routine-row"><span class="time">09:00</span><span>집적회로 수업</span></div>
+    <div class="routine-row"><span class="time">오후</span><span>취업 준비 + 간식</span></div>
+    <div class="routine-row"><span class="time">18:00</span><span>헬스장 (하체 + 인클라인워킹)</span></div>
+    <div class="routine-row"><span class="time">19:30</span><span>저녁 식사</span></div>
+    <div class="routine-row"><span class="time">22:00</span><span>통화 → 23:00 취침</span></div>
+  </div>
+</section>
+
+<!-- 주간 스케줄 -->
+<section>
+  <h2>📅 주간 운동 스케줄</h2>
+  <table class="schedule-table">
+    <thead><tr><th>요일</th><th>운동</th><th>유형</th><th>시간</th></tr></thead>
+    <tbody>
+      <tr><td>월</td><td>1일차: 등/가슴 + 인클라인워킹</td><td><span class="badge badge-strength">근력+유산소</span></td><td>오전 8시</td></tr>
+      <tr><td>화</td><td>러닝</td><td><span class="badge badge-cardio">유산소</span></td><td>오전 8시</td></tr>
+      <tr><td>수</td><td>2일차: 어깨/이두/삼두 + 인클라인워킹</td><td><span class="badge badge-strength">근력+유산소</span></td><td>오전 8시</td></tr>
+      <tr><td>목</td><td>3일차: 하체 + 인클라인워킹</td><td><span class="badge badge-strength">근력+유산소</span></td><td>저녁 6시</td></tr>
+      <tr><td>금</td><td>1일차: 등/가슴 + 인클라인워킹</td><td><span class="badge badge-strength">근력+유산소</span></td><td>오전 8시</td></tr>
+      <tr><td>토</td><td>커플 러닝 🏃‍♂️🏃‍♀️</td><td><span class="badge badge-cardio">유산소</span></td><td>오전</td></tr>
+      <tr><td>일</td><td>완전 휴식</td><td><span class="badge badge-rest">휴식</span></td><td>-</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 점진적 과부하 -->
+<section>
+  <h2>📐 점진적 과부하 가이드</h2>
+  <div class="overload-guide">
+    <h3>중량 올리는 방법</h3>
+    <p style="font-size:0.85em; color:#bbb; margin-bottom:12px;">같은 중량에서 목표 횟수 × 4세트 달성 → 5kg 올려서 낮은 횟수부터 다시 시작</p>
+    <div class="overload-steps">
+      <div class="overload-step"><div class="step-weight">70kg</div><div class="step-detail">6회 × 4세트</div></div>
+      <span class="overload-arrow">→</span>
+      <div class="overload-step"><div class="step-weight">70kg</div><div class="step-detail">8회 × 4세트</div></div>
+      <span class="overload-arrow">→</span>
+      <div class="overload-step"><div class="step-weight">70kg</div><div class="step-detail">12회 × 4세트 ✓</div></div>
+      <span class="overload-arrow">→</span>
+      <div class="overload-step"><div class="step-weight" style="color:var(--warning);">75kg</div><div class="step-detail">6회 × 4세트</div></div>
+    </div>
+    <div class="overload-note">
+      <strong>매주 1회라도 더 치기:</strong> 이번 주 10, 10, 8, 8회 → 다음 주 10, 10, 9, 8회면 진보한 거. 모든 세트가 같은 횟수일 필요 없음.<br><br>
+      <strong>커팅기 주의:</strong> 칼로리 적자에서 중량이 안 오르는 건 정상. 중량 유지 = 근육 유지 = 성공. 떨어지지만 않으면 OK. 중량이 떨어지기 시작하면 세트 수를 4→3으로 줄이더라도 중량은 사수.<br><br>
+      <strong>반드시 기록:</strong> 매 세트 중량과 횟수를 폰 메모장에 기록. 기록 없이 감으로 하면 제자리걸음.
+    </div>
+  </div>
+</section>
+
+<!-- 운동 종목 -->
+<section>
+  <h2>💪 운동 종목 상세 <span style="font-size:0.55em; color:var(--text-dim); font-weight:400;">숫자를 눌러 수정 가능</span></h2>
+
+  <div class="workout-day">
+    <h3><span class="badge badge-strength">1일차</span> 등 / 가슴 (월, 금)</h3>
+    <div class="exercise-row">
+      <span class="name">풀업 연습</span>
+      <div class="inputs">
+        <input type="text" value="네거티브" style="width:80px;"> <span class="unit">×</span>
+        <input type="number" value="5"> <span class="unit">회 ×</span>
+        <input type="number" value="3"> <span class="unit">세트</span>
+      </div>
+    </div>
+    <div class="exercise-row">
+      <span class="name">랫풀다운</span>
+      <div class="inputs">
+        <input type="number" value="72.5" step="2.5"> <span class="unit">kg ×</span>
+        <input type="number" value="12"> <span class="unit">회 ×</span>
+        <input type="number" value="4"> <span class="unit">세트</span>
+      </div>
+    </div>
+    <div class="exercise-row">
+      <span class="name">머신 벤치프레스</span>
+      <div class="inputs">
+        <input type="number" value="70" step="5"> <span class="unit">kg ×</span>
+        <input type="number" value="6"> <span class="unit">회 ×</span>
+        <input type="number" value="4"> <span class="unit">세트</span>
+      </div>
+    </div>
+    <div class="exercise-row">
+      <span class="name">푸시업 연습</span>
+      <div class="inputs">
+        <input type="text" value="바닥" style="width:80px;"> <span class="unit">×</span>
+        <input type="number" value="1"> <span class="unit">회 ×</span>
+        <input type="number" value="3"> <span class="unit">세트</span>
+      </div>
+    </div>
+    <div class="exercise-row">
+      <span class="name">인클라인 워킹</span>
+      <div class="inputs">
+        <span class="unit">경사</span> <input type="number" value="15" style="width:42px;">
+        <span class="unit">% · 속도</span> <input type="number" value="5.5" step="0.5" style="width:48px;">
+        <span class="unit">· </span> <input type="number" value="25" style="width:42px;"> <span class="unit">분</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="workout-day">
+    <h3><span class="badge badge-strength">2일차</span> 어깨 / 이두 / 삼두 (수)</h3>
+    <div class="exercise-row">
+      <span class="name">숄더프레스 머신</span>
+      <div class="inputs">
+        <input type="number" value="45" step="5"> <span class="unit">kg ×</span>
+        <input type="number" value="12"> <span class="unit">회 ×</span>
+        <input type="number" value="4"> <span class="unit">세트</span>
+      </div>
+    </div>
+    <div class="exercise-row">
+      <span class="name">사이드 레터럴 레이즈</span>
+      <div class="inputs">
+        <input type="number" value="8" step="1"> <span class="unit">kg ×</span>
+        <input type="number" value="15"> <span class="unit">회 ×</span>
+        <input type="number" value="4"> <span class="unit">세트</span>
+      </div>
+    </div>
+    <div class="exercise-row">
+      <span class="name">암컬 머신</span>
+      <div class="inputs">
+        <input type="number" value="65" step="5"> <span class="unit">kg ×</span>
+        <input type="number" value="12"> <span class="unit">회 ×</span>
+        <input type="number" value="4"> <span class="unit">세트</span>
+      </div>
+    </div>
+    <div class="exercise-row">
+      <span class="name">케이블 푸쉬다운</span>
+      <div class="inputs">
+        <input type="number" value="60" step="5"> <span class="unit">kg ×</span>
+        <input type="number" value="12"> <span class="unit">회 ×</span>
+        <input type="number" value="4"> <span class="unit">세트</span>
+      </div>
+    </div>
+    <div class="exercise-row">
+      <span class="name">인클라인 워킹</span>
+      <div class="inputs">
+        <span class="unit">경사</span> <input type="number" value="15" style="width:42px;">
+        <span class="unit">% · 속도</span> <input type="number" value="5.5" step="0.5" style="width:48px;">
+        <span class="unit">· </span> <input type="number" value="25" style="width:42px;"> <span class="unit">분</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="workout-day">
+    <h3><span class="badge badge-strength">3일차</span> 하체 (목)</h3>
+    <div class="exercise-row">
+      <span class="name">스쿼트</span>
+      <div class="inputs">
+        <input type="number" value="70" step="5"> <span class="unit">kg ×</span>
+        <input type="number" value="6"> <span class="unit">회 ×</span>
+        <input type="number" value="4"> <span class="unit">세트</span>
+      </div>
+    </div>
+    <div class="exercise-row">
+      <span class="name">레그 익스텐션</span>
+      <div class="inputs">
+        <input type="number" value="80" step="5"> <span class="unit">kg ×</span>
+        <input type="number" value="12"> <span class="unit">회 ×</span>
+        <input type="number" value="4"> <span class="unit">세트</span>
+      </div>
+    </div>
+    <div class="exercise-row">
+      <span class="name">레그컬</span>
+      <div class="inputs">
+        <input type="number" value="72.5" step="2.5"> <span class="unit">kg ×</span>
+        <input type="number" value="12"> <span class="unit">회 ×</span>
+        <input type="number" value="4"> <span class="unit">세트</span>
+      </div>
+    </div>
+    <div class="exercise-row">
+      <span class="name">인클라인 워킹</span>
+      <div class="inputs">
+        <span class="unit">경사</span> <input type="number" value="15" style="width:42px;">
+        <span class="unit">% · 속도</span> <input type="number" value="5.5" step="0.5" style="width:48px;">
+        <span class="unit">· </span> <input type="number" value="20" style="width:42px;"> <span class="unit">분</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="workout-day">
+    <h3><span class="badge badge-cardio">유산소</span> 러닝 (화, 토)</h3>
+    <div class="exercise-row">
+      <span class="name">러닝</span>
+      <div class="inputs">
+        <span class="unit">속도</span> <input type="number" value="10" step="0.5" style="width:48px;">
+        <span class="unit">· 거리</span> <input type="number" value="6" step="0.5" style="width:48px;"> <span class="unit">km</span>
+        <span class="unit">· 시간</span> <input type="number" value="36" style="width:48px;"> <span class="unit">분</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 식단 -->
+<section>
+  <h2>🍽️ 일일 식단</h2>
+  <div class="meal-card">
+    <div class="meal-header"><span class="meal-time">🌅 아침 7:00 (집, 운동 전)</span><span class="meal-macro"><span>P 40g</span> · 500kcal</span></div>
+    <div class="meal-content">발아현미 햇반 1개 + 닭가슴살 150g + 양상추/봄동 + 저당드레싱</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-header"><span class="meal-time">🏋️ 운동 후 9:30</span><span class="meal-macro"><span>P 20g</span> · 100kcal</span></div>
+    <div class="meal-content">셀렉스 프로틴 1개 (학교 이동 중)</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-header"><span class="meal-time">☀️ 점심 12:00 (학교)</span><span class="meal-macro"><span>P 30~45g</span> · 550~700kcal</span></div>
+    <div class="meal-content">아래 점심 메뉴 매뉴얼 참고 ↓</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-header"><span class="meal-time">🥚 간식 16:00</span><span class="meal-macro"><span>P 32g</span> · 230kcal</span></div>
+    <div class="meal-content">구운계란 2개 + 셀렉스 프로틴 1개</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-header"><span class="meal-time">🌙 저녁 19:00 (집)</span><span class="meal-macro"><span>P 40g</span> · 500kcal</span></div>
+    <div class="meal-content">발아현미 햇반 1개 + 닭가슴살 150g + 채소 + 계란 1~2개</div>
+  </div>
+  <div class="total-bar">
+    <div><div class="t-label">총 칼로리</div><div class="t-value">~1,980 kcal</div></div>
+    <div><div class="t-label">총 단백질</div><div class="t-value">~177g</div></div>
+    <div><div class="t-label">프로틴</div><div class="t-value">2개/일</div></div>
+  </div>
+</section>
+
+<!-- 점심 메뉴 매뉴얼 -->
+<section>
+  <h2>🍱 점심 메뉴 매뉴얼</h2>
+  <div class="lunch-options">
+    <div class="lunch-option">
+      <span class="lo-rank s">S</span>
+      <div class="lo-info">
+        <div class="lo-name">연어현미포케 + 닭가슴살 추가</div>
+        <div class="lo-detail">간장와사비 소스 · 아보카도/크런치 토핑 빼기 · 채소 토핑 위주</div>
+      </div>
+      <div class="lo-macros"><div class="cal">~650kcal</div><div class="prot">P 45g</div></div>
+    </div>
+    <div class="lunch-option">
+      <span class="lo-rank s">S</span>
+      <div class="lo-info">
+        <div class="lo-name">편의점 조합</div>
+        <div class="lo-detail">닭가슴살 1팩 + 삼각김밥 1개 + 삶은계란 1개</div>
+      </div>
+      <div class="lo-macros"><div class="cal">~500kcal</div><div class="prot">P 40g</div></div>
+    </div>
+    <div class="lunch-option">
+      <span class="lo-rank a">A</span>
+      <div class="lo-info">
+        <div class="lo-name">서브웨이 로스트치킨 15cm</div>
+        <div class="lo-detail">빵: 위트 (없으면 허니오트) · 치즈: 모짜렐라 · 야채 다 · 소스: 소금+후추+올리브오일</div>
+      </div>
+      <div class="lo-macros"><div class="cal">~550kcal</div><div class="prot">P 35g</div></div>
+    </div>
+    <div class="lunch-option">
+      <span class="lo-rank a">A</span>
+      <div class="lo-info">
+        <div class="lo-name">학식 (고기 반찬 있는 날)</div>
+        <div class="lo-detail">밥 반공기 · 고기 반찬 많이 · 국 OK · 튀김류 패스</div>
+      </div>
+      <div class="lo-macros"><div class="cal">~600kcal</div><div class="prot">P 25~30g</div></div>
+    </div>
+    <div class="lunch-option">
+      <span class="lo-rank b">B</span>
+      <div class="lo-info">
+        <div class="lo-name">불고기/제육 비빔밥</div>
+        <div class="lo-detail">밥 양 줄여달라고 요청 · 고기 추가 가능하면 추가 · 계란 포함</div>
+      </div>
+      <div class="lo-macros"><div class="cal">~700kcal</div><div class="prot">P 25~30g</div></div>
+    </div>
+    <div class="lunch-option">
+      <span class="lo-rank b">B</span>
+      <div class="lo-info">
+        <div class="lo-name">맥도날드 상하이버거 단품</div>
+        <div class="lo-detail">반드시 단품만 · 세트 절대 금지 · 콜라 → 제로콜라 or 물</div>
+      </div>
+      <div class="lo-macros"><div class="cal">~550kcal</div><div class="prot">P 28g</div></div>
+    </div>
+  </div>
+  <div style="font-size:0.8em; color:var(--text-dim); margin-top:12px; padding:0 4px;">
+    S등급 주 3~4회, A등급 주 1~2회 로테이션 추천. B등급은 주 1회 이하.
+  </div>
+</section>
+
+<!-- 데이트 식사 가이드 -->
+<section>
+  <h2>💑 데이트 식사 가이드</h2>
+  <div class="date-guide">
+    <h3>원칙: 2주에 1번 치트밀 허용 · 나머지는 아래 전략으로</h3>
+    <div class="date-scenario">
+      <div class="ds-title">🍖 고깃집 (삼겹살/소고기)</div>
+      <div class="ds-do">✓ 고기 마음껏 + 쌈채소 많이 + 된장찌개 OK</div>
+      <div class="ds-dont">✕ 냉면/볶음밥 추가 금지 · 소주 1잔까지만</div>
+      <div class="ds-tip">고깃집은 고단백이라 오히려 좋은 선택. 밥만 안 먹으면 됨.</div>
+    </div>
+    <div class="date-scenario">
+      <div class="ds-title">🍣 일식 (초밥/사시미)</div>
+      <div class="ds-do">✓ 사시미 세트 최고 · 초밥 8~10피스까지 OK</div>
+      <div class="ds-dont">✕ 튀김(가스) · 우동 · 돈카츠 패스</div>
+      <div class="ds-tip">사시미+밥이면 포케랑 비슷한 구성. 우동은 탄수폭탄.</div>
+    </div>
+    <div class="date-scenario">
+      <div class="ds-title">🥗 카페</div>
+      <div class="ds-do">✓ 아메리카노 · 제로 음료 · 샐러드 메뉴</div>
+      <div class="ds-dont">✕ 라떼(200kcal) · 프라푸치노(400kcal) · 케이크(350~500kcal)</div>
+      <div class="ds-tip">"나 다이어트 중이라 아아만" 선언하고 가기.</div>
+    </div>
+    <div class="date-scenario">
+      <div class="ds-title">🍝 양식 (파스타/피자)</div>
+      <div class="ds-do">✓ 스테이크 + 샐러드 조합이 최고</div>
+      <div class="ds-dont">✕ 크림파스타(800~1000kcal) · 피자 2조각 이상 · 빵 리필</div>
+      <div class="ds-tip">양식은 칼로리 폭탄 많음. 스테이크 가능하면 스테이크로.</div>
+    </div>
+    <div class="date-scenario">
+      <div class="ds-title">🍺 술자리</div>
+      <div class="ds-do">✓ 하이볼 1~2잔 · 안주는 회/육회/닭가슴살</div>
+      <div class="ds-dont">✕ 맥주(200kcal/잔) · 소주 3잔 이상 · 치킨/감튀 안주</div>
+      <div class="ds-tip">술은 지방분해를 직접 억제. 12주간 최대한 줄이기.</div>
+    </div>
+    <div class="date-scenario">
+      <div class="ds-title">🎉 치트밀 (2주에 1회)</div>
+      <div class="ds-do">✓ 한 끼만 자유롭게 · 그날 다른 끼니는 평소대로</div>
+      <div class="ds-dont">✕ 치트 "데이"는 금지 · 다음 날 바로 원래 식단 복귀</div>
+      <div class="ds-tip">치트밀은 심리적 보상. 죄책감 없이 즐기되 다음 끼니부터 복귀.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12주 체크포인트 -->
+<section>
+  <h2>📈 12주 체크포인트</h2>
+  <div class="timeline">
+    <div class="timeline-item"><div class="week">현재 — 3월 말</div><div class="target">85.2kg / 27.8%</div><div class="desc">식단+유산소 즉시 시작. 생활 루틴 정착시키기.</div></div>
+    <div class="timeline-item"><div class="week">4주차 — 4월 말</div><div class="target">목표 80~81kg / 23~24%</div><div class="desc">얼굴 턱선 변화 시작. 옷 핏이 달라짐. 바지 허리 여유 생김.</div></div>
+    <div class="timeline-item"><div class="week">8주차 — 5월 말</div><div class="target">목표 76~77kg / 18~19%</div><div class="desc">팔 혈관 보이기 시작. 가슴 라인 잡힘. 어깨 분리도 나옴.</div></div>
+    <div class="timeline-item"><div class="week">12주차 — 6월 중순</div><div class="target">목표 72~74kg / 14~16%</div><div class="desc">복근 윤곽. 어깨·가슴 분리. 턱선 선명. 해변 준비 완료 🏖️</div></div>
+  </div>
+</section>
+
+<!-- 규칙 -->
+<section>
+  <h2>📋 핵심 규칙</h2>
+  <div class="rules-grid">
+    <div class="rule-card do">
+      <h4>DO ✓</h4>
+      <ul>
+        <li>매끼 단백질 30g 이상</li>
+        <li>물 하루 2L 이상</li>
+        <li>매일 체중 기록 (아침 공복)</li>
+        <li>주 1회 같은 조건 사진 촬영</li>
+        <li>운동 일지 기록 (중량/횟수)</li>
+        <li>11시 취침 / 7시 기상</li>
+        <li>과일: 사과 반개, 바나나 1개 OK</li>
+        <li>커피는 오후 2시 전까지만</li>
+      </ul>
+    </div>
+    <div class="rule-card dont">
+      <h4>DON'T ✕</h4>
+      <ul>
+        <li>배달음식, 라면, 떡볶이, 과자</li>
+        <li>세트메뉴 (감튀+콜라 금지)</li>
+        <li>카페 라떼, 프라푸치노</li>
+        <li>술 (2주 1회 치트밀만 허용)</li>
+        <li>야식 (배고프면 구운계란/오이)</li>
+        <li>침대에서 폰 보기</li>
+        <li>"오늘만 쉬자" 마인드</li>
+        <li>거울 집착 (숫자와 사진으로 체크)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="mindset">
+  <div class="quote">"12주는 짧다.<br>하지만 인생이 바뀌기에는 충분하다."</div>
+  <div class="desc">완벽한 하루가 아니라, 80점짜리 하루를 12주 동안 쌓는 거야.<br>한 끼 망쳐도 다음 끼니부터 돌아오면 돼.<br>해변에서 당당하게 옷 벗는 그 순간을 기억해. 🔥</div>
+</div>
+
+<div class="footer-note">
+  2주마다 체중·인바디 체크 → 식단/유산소 강도 조정<br>
+  D-84 · 시작일: 2026.03.26
+</div>
+
+<script>
+(function(){
+  const STORAGE_KEY = 'workout_ethic_data';
+
+  function collectData(){
+    const data = {};
+    // textarea
+    const ta = document.querySelector('textarea');
+    if(ta) data.goal = ta.value;
+    // all inputs
+    const inputs = document.querySelectorAll('input');
+    inputs.forEach(function(inp, i){
+      data['input_'+i] = inp.value;
+    });
+    return data;
+  }
+
+  function restoreData(){
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      const data = JSON.parse(raw);
+      // textarea
+      const ta = document.querySelector('textarea');
+      if(ta && data.goal !== undefined) ta.value = data.goal;
+      // all inputs
+      const inputs = document.querySelectorAll('input');
+      inputs.forEach(function(inp, i){
+        const key = 'input_'+i;
+        if(data[key] !== undefined) inp.value = data[key];
+      });
+    } catch(e){}
+  }
+
+  function saveData(){
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+    } catch(e){}
+  }
+
+  // restore on load
+  restoreData();
+
+  // auto-save on any input change
+  document.addEventListener('input', function(){
+    saveData();
+  });
+
+  // also save on page unload
+  window.addEventListener('beforeunload', function(){
+    saveData();
+  });
+})();
+</script>
+
+</body>
+</html>
